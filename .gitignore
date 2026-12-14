@@ -1,0 +1,17 @@
+﻿[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+.vs/
+.idea/
+.gradle/
+ExportedObj/
+*.csproj
+*.sln
+*.user
+.DS_Store
+Thumbs.db
+ses_*.json
