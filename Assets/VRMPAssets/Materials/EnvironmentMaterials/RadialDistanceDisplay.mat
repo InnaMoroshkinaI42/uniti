@@ -130,6 +130,7 @@ Material:
     - _Radius: 2.5
     - _ReceiveShadows: 1
     - _Scale: 1
+    - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
@@ -139,6 +140,7 @@ Material:
     - _SubLineFadeDistance: 2.25
     - _Surface: 0
     - _WorkflowMode: 1
+    - _WritesColor: 1
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 0.8135678, b: 0, a: 1}

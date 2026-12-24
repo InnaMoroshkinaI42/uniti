@@ -79,11 +79,40 @@ namespace XRMultiplayer
 
         private void Update()
         {
+            List<PlayerNameTag> invalidTags = new List<PlayerNameTag>();
+
             foreach (var kvp in playerDictionary)
             {
-                kvp.Key.transform.position = kvp.Value.head.position + Vector3.up * m_nameTagOffsetHeight;
-                kvp.Key.UpdateVoice(kvp.Value.playerVoiceAmp);
+                PlayerNameTag nameTag = kvp.Key;
+                XRINetworkPlayer player = kvp.Value;
 
+                // Проверяем, существуют ли объекты
+                if (nameTag == null || player == null || player.head == null)
+                {
+                    invalidTags.Add(nameTag);
+                    continue;
+                }
+
+                // Обновляем положение таблички с именем
+                nameTag.transform.position =
+                    player.head.position + Vector3.up * m_nameTagOffsetHeight;
+
+                // Обновляем индикатор голоса
+                nameTag.UpdateVoice(player.playerVoiceAmp);
+            }
+
+            // Удаляем недействительные записи после завершения перебора
+            foreach (var tag in invalidTags)
+            {
+                if (tag != null)
+                {
+                    playerDictionary.Remove(tag);
+                    Destroy(tag.gameObject);
+                }
+                else
+                {
+                    playerDictionary.Remove(tag);
+                }
             }
         }
     }
